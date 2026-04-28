@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Advanced Login</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  height: 100vh;
+  background: linear-gradient(135deg, #4facfe, #00f2fe);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.container {
+  backdrop-filter: blur(15px);
+  background: rgba(255,255,255,0.1);
+  padding: 40px;
+  border-radius: 15px;
+  width: 320px;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+}
+
+.login-form h2 {
+  text-align: center;
+  margin-bottom: 20px;
+  color: #fff;
+}
+
+.input-box {
+  position: relative;
+  margin-bottom: 25px;
+}
+
+.input-box input {
+  width: 100%;
+  padding: 10px;
+  border: none;
+  outline: none;
+  border-bottom: 2px solid #fff;
+  background: transparent;
+  color: #fff;
+}
+
+.input-box label {
+  position: absolute;
+  left: 0;
+  top: 10px;
+  color: #ddd;
+  transition: 0.3s;
+}
+
+.input-box input:focus ~ label,
+.input-box input:valid ~ label {
+  top: -10px;
+  font-size: 12px;
+  color: #fff;
+}
+
+#togglePassword {
+  position: absolute;
+  right: 10px;
+  top: 10px;
+  cursor: pointer;
+}
+
+.options {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  color: #fff;
+  margin-bottom: 15px;
+}
+
+.options a {
+  color: #fff;
+  text-decoration: none;
+}
+
+button {
+  width: 100%;
+  padding: 10px;
+  border: none;
+  background: #fff;
+  color: #333;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+button:hover {
+  background: #ddd;
+}
+
+#errorMsg {
+  color: red;
+  font-size: 13px;
+  margin-top: 10px;
+  text-align: center;
+}
+
+.register {
+  text-align: center;
+  margin-top: 15px;
+  color: #fff;
+}
+
+.register a {
+  color: #fff;
+  text-decoration: underline;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <form class="login-form" id="loginForm">
+    <h2>Login</h2>
+
+    <div class="input-box">
+      <input type="email" id="email" required>
+      <label>Email</label>
+    </div>
+
+    <div class="input-box">
+      <input type="password" id="password" required>
+      <label>Password</label>
+      <span id="togglePassword">👁️</span>
+    </div>
+
+    <div class="options">
+      <label><input type="checkbox"> Remember me</label>
+      <a href="#">Forgot?</a>
+    </div>
+
+    <button type="submit">Login</button>
+
+    <p id="errorMsg"></p>
+
+    <p class="register">
+      Don't have an account? <a href="#">Register</a>
+    </p>
+  </form>
+</div>
+
+<script>
+const form = document.getElementById("loginForm");
+const email = document.getElementById("email");
+const password = document.getElementById("password");
+const errorMsg = document.getElementById("errorMsg");
+const togglePassword = document.getElementById("togglePassword");
+
+// Show/Hide password
+togglePassword.addEventListener("click", () => {
+  password.type = password.type === "password" ? "text" : "password";
+});
+
+// Validation
+form.addEventListener("submit", (e) => {
+  e.preventDefault();
+
+  if (email.value === "" || password.value === "") {
+    errorMsg.textContent = "All fields are required!";
+    errorMsg.style.color = "red";
+    return;
+  }
+
+  if (password.value.length < 6) {
+    errorMsg.textContent = "Password must be at least 6 characters!";
+    errorMsg.style.color = "red";
+    return;
+  }
+
+  errorMsg.textContent = "Login successful!";
+  errorMsg.style.color = "lightgreen";
+});
+</script>
+
+</body>
+</html>
